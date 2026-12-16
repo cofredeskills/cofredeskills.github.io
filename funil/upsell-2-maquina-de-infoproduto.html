@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upsell 2: Máquina de Infoproduto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0d0c}
+a{color:#ffb08f}a:hover{color:#f6f1ea}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:14px 24px;border-radius:14px;background:#d4603a;color:#fff;font:800 19px/1.2 'Inter Tight',sans-serif;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 40px -12px rgba(232,121,79,.6)}
+.btn:hover{background:#e06d45;color:#fff}
+.no{display:block;text-align:center;color:#b0a89d;font-size:15px;text-decoration:underline;padding:12px}
+.no:hover{color:#f6f1ea}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{opacity:0;transform:translateY(14px)}3%,31%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes glow{50%{opacity:.35;transform:scale(1.08)}}
+.toast{grid-area:1/1;opacity:0;animation:pop 9s infinite;display:flex;gap:10px;align-items:center;background:#1c1916;border:1px solid #5a3a2c;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 12px 30px -10px #000;max-width:92%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.toast:first-child{opacity:1}}
+@keyframes lit1{0%,0%{background:#1c1916;border-color:#332e29;color:#b0a89d}3%,92%{background:#d4603a;border-color:#e8794f;color:#fff}97%,100%{background:#1c1916;border-color:#332e29;color:#b0a89d}}
+@keyframes lit2{0%,16%{background:#1c1916;border-color:#332e29;color:#b0a89d}19%,92%{background:#d4603a;border-color:#e8794f;color:#fff}97%,100%{background:#1c1916;border-color:#332e29;color:#b0a89d}}
+@keyframes lit3{0%,32%{background:#1c1916;border-color:#332e29;color:#b0a89d}35%,92%{background:#d4603a;border-color:#e8794f;color:#fff}97%,100%{background:#1c1916;border-color:#332e29;color:#b0a89d}}
+@keyframes lit4{0%,48%{background:#1c1916;border-color:#332e29;color:#b0a89d}51%,92%{background:#d4603a;border-color:#e8794f;color:#fff}97%,100%{background:#1c1916;border-color:#332e29;color:#b0a89d}}
+@keyframes lit5{0%,64%{background:#1c1916;border-color:#332e29;color:#b0a89d}67%,92%{background:#d4603a;border-color:#e8794f;color:#fff}97%,100%{background:#1c1916;border-color:#332e29;color:#b0a89d}}
+@keyframes bld{0%,2%{opacity:0;transform:scaleX(.2)}8%,92%{opacity:1;transform:none}100%{opacity:0}}
+.stg{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid #332e29;background:#1c1916;color:#b0a89d;font-size:14px;animation:lit1 10s infinite both}
+.bld{display:block;border-radius:5px;transform-origin:left;animation:bld 10s infinite both}
+.mono{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div style="background: #0e0d0c; color: #f6f1ea; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<div style="background: #1c1916; border-bottom: 1px solid #332e29; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px">
+<span class="mono" style="color: #7fdc9a">Pagamento aprovado</span>
+<span style="color: #b0a89d; font-size: 14px">Falta pouco. Não feche esta página.</span>
+<div style="display: flex; gap: 6px" aria-label="Passo 3 de 4"><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i><i style="width: 28px; height: 6px; border-radius: 3px; background: #332e29"></i></div>
+</div>
+
+<main style="max-width: 760px; margin: 0 auto; padding: 56px 20px 40px; display: flex; flex-direction: column; gap: 64px">
+
+<section style="display: flex; flex-direction: column; gap: 22px; text-align: center">
+<span class="mono" style="align-self: center; color: #ffb08f; border: 1px solid #5a3a2c; background: #26170f; border-radius: 999px; padding: 8px 16px">Um segredo antes de você entrar</span>
+<h1 style="margin: 0; font: 900 clamp(34px, 6vw, 54px)/1.02 'Inter Tight', sans-serif; letter-spacing: -0.025em">Você acabou de comprar um infoproduto feito com IA. <span style="color: #e8794f">Agora é a sua vez de vender o seu.</span></h1>
+<p style="margin: 0; color: #d7cfc4; font-size: 19px">A página que te convenceu, o checkout e esta oferta foram feitos com as skills que estão no seu cofre. Em 7 dias, você pode estar do outro lado do balcão.</p>
+<div aria-hidden="true" style="border-radius: 18px; border: 1px solid #332e29; background: radial-gradient(60% 70% at 50% 30%, #2a1a12, #141210); padding: 26px 20px; display: flex; flex-direction: column; gap: 22px; align-items: center">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><span class="stg" style="animation-name: lit1"><b style="font-family: 'Inter Tight', sans-serif">1</b> Ideia</span><span class="stg" style="animation-name: lit2"><b style="font-family: 'Inter Tight', sans-serif">2</b> Produto</span><span class="stg" style="animation-name: lit3"><b style="font-family: 'Inter Tight', sans-serif">3</b> Página</span><span class="stg" style="animation-name: lit4"><b style="font-family: 'Inter Tight', sans-serif">4</b> Criativos</span><span class="stg" style="animation-name: lit5"><b style="font-family: 'Inter Tight', sans-serif">5</b> Checkout</span></div>
+<div style="width: 100%; max-width: 520px; border-radius: 12px; overflow: hidden; background: #f4ede1; box-shadow: 0 30px 60px -30px #000">
+<div style="display: flex; gap: 5px; padding: 9px 12px; background: #2a2420"><i style="width: 8px; height: 8px; border-radius: 50%; background: #4a4038"></i><i style="width: 8px; height: 8px; border-radius: 50%; background: #4a4038"></i><i style="width: 8px; height: 8px; border-radius: 50%; background: #4a4038"></i></div>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<i class="bld" style="width: 30%; height: 9px; background: #c2410c; animation-delay: 0.3s"></i>
+<i class="bld" style="width: 85%; height: 22px; background: #2b1d14; animation-delay: 0.6s"></i>
+<i class="bld" style="width: 60%; height: 22px; background: #2b1d14; animation-delay: 0.9s"></i>
+<i class="bld" style="width: 75%; height: 8px; background: #b8a690; animation-delay: 1.2s"></i>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px"><i class="bld" style="height: 54px; background: #e9d9c4; animation-delay: 1.6s"></i><i class="bld" style="height: 54px; background: #e9d9c4; animation-delay: 1.9s"></i><i class="bld" style="height: 54px; background: #e9d9c4; animation-delay: 2.2s"></i></div>
+<i class="bld" style="width: 46%; height: 34px; border-radius: 8px; background: #d4603a; animation-delay: 3s"></i>
+</div>
+</div>
+</div>
+<a class="btn" href="upsell-3-implementacao-vip.html">Sim, quero criar meu infoproduto</a>
+<p style="margin: -8px 0 0; color: #b0a89d; font-size: 15px">De <s>R$1.188</s> por <b style="color: #f6f1ea">R$297</b> · ou 12x no cartão · 1 clique</p>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<div style="background: #1c1916; border: 1px solid #332e29; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<span class="mono" style="color: #b0a89d">Hoje</span>
+<b style="font: 800 24px/1.15 'Inter Tight', sans-serif">Você está do lado de quem compra</b>
+<p style="margin: 0; color: #b0a89d; font-size: 15px">Vê a página bonita, a demonstração, a oferta. E paga.</p>
+</div>
+<div style="background: #26170f; border: 2px solid #e8794f; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<span class="mono" style="color: #ffb08f">Em 7 dias</span>
+<b style="font: 800 24px/1.15 'Inter Tight', sans-serif">Você está do lado de quem vende</b>
+<p style="margin: 0; color: #d7cfc4; font-size: 15px">Produto pronto, página no ar e checkout com bumps e upsells, igual a este.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; text-align: center; font: 900 clamp(28px, 4.4vw, 40px)/1.05 'Inter Tight', sans-serif; letter-spacing: -0.02em">O Método Cofre: <span style="color: #e8794f">5 etapas, uma skill pra cada</span></h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #1c1916; border: 1px solid #332e29; border-radius: 16px; padding: 18px 20px"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">1</span><span><b style="font-size: 18px">Ideia validada</b><br><span style="color: #b0a89d; font-size: 15px">A skill cruza o que você sabe com o que as pessoas já procuram e pagam.</span></span></li>
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #1c1916; border: 1px solid #332e29; border-radius: 16px; padding: 18px 20px"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">2</span><span><b style="font-size: 18px">Produto pronto</b><br><span style="color: #b0a89d; font-size: 15px">Ebook, app ou kit de skills, montado com você em português.</span></span></li>
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #1c1916; border: 1px solid #332e29; border-radius: 16px; padding: 18px 20px"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">3</span><span><b style="font-size: 18px">Página de vendas</b><br><span style="color: #b0a89d; font-size: 15px">No estilo da página do Cofre, com a estrutura que levou você a comprar.</span></span></li>
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #1c1916; border: 1px solid #332e29; border-radius: 16px; padding: 18px 20px"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">4</span><span><b style="font-size: 18px">Criativos</b><br><span style="color: #b0a89d; font-size: 15px">Ganchos, textos e roteiros de anúncio prontos pra subir.</span></span></li>
+<li style="display: flex; gap: 16px; align-items: flex-start; background: #26170f; border: 1px solid #7a4430; border-radius: 16px; padding: 18px 20px"><span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">5</span><span><b style="font-size: 18px">Checkout com bumps e upsells</b><br><span style="color: #d7cfc4; font-size: 15px">O mesmo funil que você está vendo agora, mapeado pra você copiar.</span></span></li>
+</ol>
+</section>
+
+<section style="background: linear-gradient(#211c18, #1a1512); border: 2px solid #e8794f; border-radius: 24px; padding: 30px 24px; display: flex; flex-direction: column; gap: 6px">
+<p class="mono" style="margin: 0 0 10px; text-align: center; color: #ffb08f">Tudo que entra hoje</p>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #332e29"><span>18 skills de infoproduto, uma para cada etapa</span><s style="color: #8d857b; flex: none">R$497</s></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #332e29"><span>Desafio de 7 dias: da ideia ao checkout no ar</span><s style="color: #8d857b; flex: none">R$297</s></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #332e29"><span>Modelo editável de página de vendas no estilo do Cofre</span><s style="color: #8d857b; flex: none">R$197</s></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #332e29"><span>Mapa deste funil com todas as copys</span><s style="color: #8d857b; flex: none">R$147</s></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #332e29"><span>50 ideias de produto digital pra criar com IA</span><s style="color: #8d857b; flex: none">R$50</s></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0 4px; color: #b0a89d"><span>Valor total</span><s>R$1.188</s></div>
+<p style="margin: 10px 0 0; text-align: center; color: #b0a89d">Só nesta página, uma única vez</p>
+<p style="margin: 0; text-align: center; font: 900 clamp(64px, 11vw, 96px)/1 'Inter Tight', sans-serif; color: #ffb08f">R$297</p>
+<p style="margin: 4px 0 18px; text-align: center; color: #b0a89d; font-size: 15px">ou 12x no cartão</p>
+<a class="btn" href="upsell-3-implementacao-vip.html">Sim, quero criar meu infoproduto</a>
+<a class="no" href="downsell-2-kit-pagina-funil.html">Não, prefiro continuar só comprando</a>
+</section>
+
+<section style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center">
+<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="47" fill="#d4603a"/><circle cx="48" cy="48" r="28" fill="#1c1916"/><text x="48" y="57" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="900" font-size="26" fill="#fff">30</text></svg>
+<div style="flex: 1 1 320px">
+<h3 style="margin: 0; font: 900 24px 'Inter Tight', sans-serif">Produto e página prontos em 7 dias, ou seu dinheiro de volta</h3>
+<p style="margin: 6px 0 0; color: #b0a89d">Segue o desafio. Se no fim dos 7 dias você não tiver um produto e uma página prontos, manda um email dentro dos 30 dias e recebe os R$297 de volta.</p>
+</div>
+</section>
+
+<p style="margin: 0; text-align: center; color: #8d857b; font-size: 13px">O Método Cofre ensina a criar e publicar um produto digital. Não há promessa de vendas ou de faturamento: o resultado depende do seu produto e da sua divulgação. Produto independente, sem afiliação com a Anthropic.</p>
+</main>
+</div>
+</body>
+</html>

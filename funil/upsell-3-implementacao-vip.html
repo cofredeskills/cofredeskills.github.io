@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upsell 3: Implementação VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0d0c}
+a{color:#ffb08f}a:hover{color:#f6f1ea}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:14px 24px;border-radius:14px;background:#d4603a;color:#fff;font:800 19px/1.2 'Inter Tight',sans-serif;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 40px -12px rgba(232,121,79,.6)}
+.btn:hover{background:#e06d45;color:#fff}
+.no{display:block;text-align:center;color:#b0a89d;font-size:15px;text-decoration:underline;padding:12px}
+.no:hover{color:#f6f1ea}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{opacity:0;transform:translateY(14px)}3%,31%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes glow{50%{opacity:.35;transform:scale(1.08)}}
+.toast{grid-area:1/1;opacity:0;animation:pop 9s infinite;display:flex;gap:10px;align-items:center;background:#1c1916;border:1px solid #5a3a2c;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 12px 30px -10px #000;max-width:92%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.toast:first-child{opacity:1}}
+@keyframes fill{0%{width:0}16%,92%{width:100%}100%{width:100%;opacity:0}}
+@keyframes ok{0%,1%{opacity:0}4%,92%{opacity:1}100%{opacity:0}}
+@keyframes rec{50%{opacity:.3}}
+.fill{display:block;height:100%;width:0;background:#e8794f;border-radius:99px;animation:fill 10s infinite both}
+.ok{opacity:0;animation:ok 10s infinite both}
+.rec{animation:rec 1.4s infinite}
+.mono{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div style="background: #0e0d0c; color: #f6f1ea; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<div style="background: #1c1916; border-bottom: 1px solid #332e29; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px">
+<span class="mono" style="color: #7fdc9a">Pagamento aprovado</span>
+<span style="color: #b0a89d; font-size: 14px">Última página antes do seu acesso.</span>
+<div style="display: flex; gap: 6px" aria-label="Passo 4 de 4"><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i><i style="width: 28px; height: 6px; border-radius: 3px; background: #e8794f"></i></div>
+</div>
+
+<main style="max-width: 760px; margin: 0 auto; padding: 56px 20px 40px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 22px; text-align: center">
+<span class="mono" style="align-self: center; color: #ffb08f; border: 1px solid #5a3a2c; background: #26170f; border-radius: 999px; padding: 8px 16px">Feito pra você · vagas limitadas</span>
+<h1 style="margin: 0; font: 900 clamp(34px, 6vw, 54px)/1.02 'Inter Tight', sans-serif; letter-spacing: -0.025em">Última página, prometo: <span style="color: #e8794f">e se você não precisasse configurar nada?</span></h1>
+<p style="margin: 0; color: #d7cfc4; font-size: 19px">A gente entra na sua tela, instala tudo e cria 3 skills feitas só pro seu negócio: com a sua voz, o seu processo e as suas ofertas.</p>
+<div aria-hidden="true" style="border-radius: 18px; border: 1px solid #332e29; background: #141210; overflow: hidden; text-align: left; box-shadow: 0 30px 60px -30px #000">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #1c1916; border-bottom: 1px solid #332e29"><i class="rec" style="width: 10px; height: 10px; border-radius: 50%; background: #ff6b5b"></i><span class="mono" style="color: #b0a89d; font-size: 11px">Chamada · compartilhando sua tela</span></div>
+<div style="padding: 22px 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Cofre de Skills instalado</span><b class="ok" style="color: #7fdc9a; animation-delay: 1.6s">pronto</b></div><div style="height: 8px; border-radius: 99px; background: #2a2420; overflow: hidden"><i class="fill" style="animation-delay: 0.0s"></i></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>Claude Code configurado</span><b class="ok" style="color: #7fdc9a; animation-delay: 3.2s">pronto</b></div><div style="height: 8px; border-radius: 99px; background: #2a2420; overflow: hidden"><i class="fill" style="animation-delay: 1.6s"></i></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>MCPs conectados: email, Notion e Drive</span><b class="ok" style="color: #7fdc9a; animation-delay: 4.8s">pronto</b></div><div style="height: 8px; border-radius: 99px; background: #2a2420; overflow: hidden"><i class="fill" style="animation-delay: 3.1999999999999997s"></i></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>3 skills do seu negócio criadas</span><b class="ok" style="color: #7fdc9a; animation-delay: 6.4s">pronto</b></div><div style="height: 8px; border-radius: 99px; background: #2a2420; overflow: hidden"><i class="fill" style="animation-delay: 4.800000000000001s"></i></div></div>
+</div>
+</div>
+<div style="align-self: center; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #b0a89d">Vagas desta semana</span><b style="color: #ffb08f">[X] de 10 restantes</b></div>
+<div style="height: 12px; border-radius: 99px; background: #2a2420; border: 1px solid #332e29; overflow: hidden"><div style="width: 70%; height: 100%; background: #e8794f"></div></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; text-align: center; font: 900 clamp(28px, 4.4vw, 40px)/1.05 'Inter Tight', sans-serif; letter-spacing: -0.02em">Como funciona</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<li style="background: #1c1916; border: 1px solid #332e29; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">1</span><b style="font-size: 18px">Você responde 15 perguntas</b><span style="color: #b0a89d; font-size: 15px">Sobre o seu negócio, clientes, tom e processo.</span></li>
+<li style="background: #1c1916; border: 1px solid #332e29; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">2</span><b style="font-size: 18px">Chamada de 45 minutos</b><span style="color: #b0a89d; font-size: 15px">Com sua tela compartilhada: Cofre, Claude Code e MCPs instalados.</span></li>
+<li style="background: #26170f; border: 2px solid #e8794f; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #d4603a; display: flex; align-items: center; justify-content: center; font: 900 20px 'Inter Tight', sans-serif">3</span><b style="font-size: 18px">3 skills do seu negócio</b><span style="color: #d7cfc4; font-size: 15px">Entregues e instaladas em até 7 dias úteis.</span></li>
+</ol>
+<div style="display: flex; gap: 14px; align-items: center; background: #1c1916; border: 1px solid #332e29; border-radius: 14px; padding: 16px 18px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e8794f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.2L4 21l1.8-5.4A8 8 0 1121 12z"/></svg><span><b>+ 30 dias de suporte por WhatsApp</b> pra tirar dúvida e ajustar as skills</span></div>
+</section>
+
+<section style="background: linear-gradient(#211c18, #1a1512); border: 2px solid #e8794f; border-radius: 24px; padding: 30px 24px; display: flex; flex-direction: column; gap: 4px; text-align: center">
+<p style="margin: 0; color: #b0a89d">De <s>R$1.500</s> por</p>
+<p style="margin: 0; font: 900 clamp(64px, 11vw, 96px)/1 'Inter Tight', sans-serif; color: #ffb08f">R$497</p>
+<p style="margin: 4px 0 18px; color: #b0a89d; font-size: 15px">ou 12x no cartão · 1 clique</p>
+<a class="btn" href="obrigado.html">Sim, quero tudo instalado pra mim</a>
+<a class="no" href="obrigado.html">Não, eu mesmo configuro</a>
+</section>
+
+<p style="margin: 0; text-align: center; color: #8d857b; font-size: 13px">Quando as 10 vagas da semana acabam, esta oferta sai do ar e você pode entrar na lista de espera. Produto independente, sem afiliação com a Anthropic.</p>
+</main>
+</div>
+</body>
+</html>
