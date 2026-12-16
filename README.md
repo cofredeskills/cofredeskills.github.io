@@ -2,4 +2,4 @@
 
 - Página de vendas: /
 - Funil: /funil/
-- Área do aluno: /area/
+- Área do aluno: /membros/ (acesso só pelo link do email)
