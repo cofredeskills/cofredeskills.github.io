@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prévia com IA · Fotos Mágicas</title><script src="config.js"></script><style>.cfg{max-width:640px;margin:20px auto;padding:18px;border:1px solid #2c2823;border-radius:16px;background:#161412;color:#f7f3ea;font:15px/1.5 Roboto,system-ui,sans-serif;display:none}.cfg input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a342b;background:#0e0c0a;color:#fff;font-size:15px;margin:8px 0}.cfg button{padding:12px 16px;border-radius:10px;border:0;background:#e9c46a;font-weight:800;cursor:pointer}.cfg small{color:#b9b1a3}</style></head><body style="margin:0;background:#0c0b0a"><div class="cfg" id="fmxCfg"><b>Configurar a IA (só para o dono)</b><br><small>Cole a sua chave do Gemini (aistudio.google.com › Get API key). Ela fica salva só neste navegador e não vai para o GitHub.</small>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prévia com IA · Fotos Mágicas</title><script src="config.js"></script><script src="https://js.puter.com/v2/"></script><style>.cfg{max-width:640px;margin:20px auto;padding:18px;border:1px solid #2c2823;border-radius:16px;background:#161412;color:#f7f3ea;font:15px/1.5 Roboto,system-ui,sans-serif;display:none}.cfg input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a342b;background:#0e0c0a;color:#fff;font-size:15px;margin:8px 0}.cfg button{padding:12px 16px;border-radius:10px;border:0;background:#e9c46a;font-weight:800;cursor:pointer}.cfg small{color:#b9b1a3}</style></head><body style="margin:0;background:#0c0b0a"><div class="cfg" id="fmxCfg"><b>Configurar a IA (só para o dono)</b><br><small>Cole a sua chave do Gemini (aistudio.google.com › Get API key). Ela fica salva só neste navegador e não vai para o GitHub.</small>
 <input type="password" id="fmxKey" placeholder="Cole a chave aqui" autocomplete="off"><input id="fmxModel" placeholder="Modelo (padrão: gemini-3.1-flash-image)"><button id="fmxKeySave">Salvar e testar</button> <small id="fmxKeyMsg"></small></div><section class="fmx" id="fmx-previa">
 <style>
 .fmx{--g:#e9c46a;--g2:#f6dc8f;--ink:#f7f3ea;--mut:#b9b1a3;--card:#161412;--line:#2c2823;color:var(--ink);font-family:Roboto,system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:56px 18px;box-sizing:border-box}
@@ -57,7 +57,7 @@
     <label class="ok"><input type="checkbox" id="fmxOk"><span>A foto é minha (ou tenho autorização da pessoa) e tenho 18 anos ou mais.</span></label>
     <input class="hp" type="text" id="fmxHp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn main" id="fmxGen" disabled>Gerar minha prévia com IA</button>
-    <p class="note" style="margin-top:10px">Até 2 prévias grátis por pessoa por dia. Sua foto é usada só para gerar a prévia e não fica salva no site.</p>
+    <p class="note" style="margin-top:10px">Até 2 prévias grátis por pessoa por dia. Na primeira vez abre uma janelinha para entrar grátis no Puter, o serviço de IA. Sua foto é usada só para gerar a prévia e não fica salva no site.</p>
   </div>
   <div class="stage">
     <div class="frame" id="fmxFrame">
@@ -83,10 +83,21 @@ function limite(){return (window.FMX_CONFIG&&FMX_CONFIG.porDia)||2}
 function usados(){var d=new Date().toDateString(),o={};try{o=JSON.parse(ls('fmx_uso')||'{}')}catch(e){}return o.d===d?o.n:0}
 function marcaUso(){var d=new Date().toDateString();ls('fmx_uso',JSON.stringify({d:d,n:usados()+1}))}
 function b64(blob){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1])};r.readAsDataURL(blob)})}
+function gerarPuter(t,prompt){
+ if(!window.puter||!puter.ai)return Promise.resolve({s:503,j:{erro:'Não consegui carregar a IA. Atualize a página e tente de novo.'}});
+ var login=(puter.auth&&puter.auth.isSignedIn&&!puter.auth.isSignedIn())?puter.auth.signIn():Promise.resolve();
+ return login.then(function(){return puter.ai.txt2img(prompt,{model:(window.FMX_CONFIG&&FMX_CONFIG.puterModel)||'gemini-3.1-flash-image',input_image:window.__fmxData,input_image_mime_type:'image/jpeg'})})
+ .then(function(img){var src=img&&img.src;if(!src)return{s:422,j:{erro:'A IA não conseguiu usar essa foto. Tente uma foto de rosto, de frente e bem iluminada.'}};
+   var done=function(u){marcaUso();return{s:200,j:{imagem:u,tema:TN[t],restam:Math.max(0,limite()-usados())}}};
+   if(/^data:/.test(src))return done(src);
+   return fetch(src).then(function(r){return r.blob()}).then(function(b){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(done(fr.result))};fr.readAsDataURL(b)})}).catch(function(){return done(src)})})
+ .catch(function(e){console.warn('Puter',e);var m=String((e&&(e.message||e.error&&e.error.message))||e||'');
+   return{s:502,j:{erro:/cancel|closed|denied|sign/i.test(m)?'Para gerar, entre na janela que abriu (é grátis) e toque em gerar de novo.':/insufficient|credit|funds|limit|quota/i.test(m)?'O limite grátis de IA dessa conta acabou por hoje. Escolha seu pacote para o ensaio completo.':'Não foi possível gerar agora. Tente com outra foto ou mais tarde.'}}})}
 function gerarIA(blob,t){
- var k=chave();if(!k)return Promise.resolve({s:503,j:{erro:'A IA ainda não foi configurada. (Dono: abra esta página com #config no fim do endereço.)'}});
+ var k=chave();
  if(!ls('fmx_key')&&usados()>=limite())return Promise.resolve({s:429,j:{erro:'Você já usou as suas prévias grátis de hoje. Escolha seu pacote para o ensaio completo.'}});
  var prompt='Create a new photorealistic, high-end magazine-style photo of the SAME person shown in the reference photo: '+CENA[t]+'. Keep the person\'s face, identity, facial features, skin tone, hair and body type exactly the same as in the reference photo, so they are clearly recognizable. Professional editorial lighting, sharp focus on the face, natural skin texture, vertical 4:5 portrait framing. The person must be fully and tastefully clothed. No text, no logos, no watermark.';
+ if(!k)return gerarPuter(t,prompt);
  return b64(blob).then(function(data){return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(modelo())+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt},{inlineData:{mimeType:'image/jpeg',data:data}}]}],generationConfig:{responseModalities:['TEXT','IMAGE']}})})})
  .then(function(r){return r.json().then(function(j){
    if(!r.ok){console.warn('Gemini',r.status,j);var m=(j&&j.error&&j.error.message)||'';return{s:r.status,j:{erro:r.status===429?'Muita gente gerando agora. Tente de novo em 1 minuto.':(r.status===400||r.status===403)&&/key|API|billing|permission/i.test(m)?'A chave da IA não foi aceita pelo Google ('+m.slice(0,120)+').':'Não foi possível gerar agora. Tente com outra foto ou mais tarde.'}}}
@@ -104,7 +115,7 @@ function upd(){gen.disabled=!(arq&&ok.checked)}
 [].forEach.call(document.querySelectorAll('#fmxChips .chip'),function(b){b.onclick=function(){tema=b.dataset.t;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',c===b)})}});
 ok.onchange=upd;
 $('fmxFile').onchange=function(e){var f=e.target.files[0];if(!f)return;msg.textContent='';
- shrink(f,1280,function(blob,url){arq=blob;var t=$('fmxThumb');t.src=url;t.style.display='block';$('fmxFileTxt').textContent='Foto escolhida. Toque para trocar';upd()})};
+ shrink(f,1280,function(blob,url){arq=blob;window.__fmxData=url;var t=$('fmxThumb');t.src=url;t.style.display='block';$('fmxFileTxt').textContent='Foto escolhida. Toque para trocar';upd()})};
 function shrink(f,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){cb(b,c.toDataURL('image/jpeg',.7))},'image/jpeg',.88)};im.onerror=function(){msg.textContent='Não consegui abrir essa foto. Tente outra (JPG ou PNG).'};im.src=r.result};r.readAsDataURL(f)}
 gen.onclick=function(){if(gen.disabled)return;msg.textContent='';load.style.display='flex';gen.disabled=true;
  var fd=new FormData();fd.append('foto',arq,'foto.jpg');fd.append('tema',tema);fd.append('aceite','1');fd.append('site',$('fmxHp').value);
@@ -117,7 +128,7 @@ gen.onclick=function(){if(gen.disabled)return;msg.textContent='';load.style.disp
 function marca(src,t,cb){var im=new Image();im.onload=function(){var W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
  x.save();x.translate(W/2,H/2);x.rotate(-0.5);x.fillStyle='rgba(255,255,255,.11)';x.font='800 56px Roboto,sans-serif';x.textAlign='center';for(var i=-3;i<=3;i++)x.fillText('PRÉVIA · STUDIO ARAÚJO',0,i*150);x.restore();
  var g=x.createLinearGradient(0,H-120,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.75)');x.fillStyle=g;x.fillRect(0,H-120,W,120);
- x.fillStyle='#fff';x.font='700 22px Roboto,sans-serif';x.textAlign='center';x.fillText('Prévia com IA · '+t+' · Studio Araújo · Fotos Mágicas',W/2,H-28);cb(c.toDataURL('image/jpeg',.86))};im.src=src}
+ x.fillStyle='#fff';x.font='700 22px Roboto,sans-serif';x.textAlign='center';x.fillText('Prévia com IA · '+t+' · Studio Araújo · Fotos Mágicas',W/2,H-28);var out;try{out=c.toDataURL('image/jpeg',.86)}catch(e){out=src}cb(out)};im.onerror=function(){cb(src)};if(!/^data:/.test(src))im.crossOrigin='anonymous';im.src=src}
 save.onclick=function(){if(!res)return;fetch(res).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'previa-studio-araujo.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Minha prévia · Studio Araújo'}).catch(function(){});
  else{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='previa-studio-araujo.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}})};
