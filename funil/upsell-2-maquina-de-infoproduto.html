@@ -27,6 +27,12 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 .stg{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid #332e29;background:#1c1916;color:#b0a89d;font-size:14px;animation:lit1 10s infinite both}
 .bld{display:block;border-radius:5px;transform-origin:left;animation:bld 10s infinite both}
 .mono{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+cakto-upsell-buttons{display:block;width:100%}
+cakto-upsell-accept,cakto-upsell-reject{display:block;width:100%}
+cakto-upsell-accept::part(button){display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:68px;padding:14px 24px;border:0;border-radius:14px;background:#d4603a;color:#fff;font:800 19px/1.2 'Inter Tight',sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 40px -12px rgba(232,121,79,.6)}
+cakto-upsell-accept::part(button):hover{background:#e06d45}
+cakto-upsell-reject::part(button){display:block;width:100%;background:none;border:0;color:#b0a89d;font:500 15px Inter,sans-serif;text-decoration:underline;padding:12px;cursor:pointer}
+cakto-upsell-reject::part(button):hover{color:#f6f1ea}
 </style>
 </head>
 <body>
@@ -57,7 +63,9 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 </div>
 </div>
 </div>
-<a class="btn" href="upsell-3-implementacao-vip.html">Sim, quero criar meu infoproduto</a>
+<cakto-upsell-buttons>
+<cakto-upsell-accept bg-color="#d4603a" text-color="#ffffff" upsell-accept-url="https://cofredeskills.github.io/funil/upsell-3-implementacao-vip.html" offer-id="nkqsvau" offer-type="upsell" upsell-reject-url="https://cofredeskills.github.io/funil/downsell-2-kit-pagina-funil.html">Sim, quero criar meu infoproduto</cakto-upsell-accept>
+</cakto-upsell-buttons>
 <p style="margin: -8px 0 0; color: #b0a89d; font-size: 15px">De <s>R$1.188</s> por <b style="color: #f6f1ea">R$297</b> · ou 12x no cartão · 1 clique</p>
 </section>
 
@@ -96,8 +104,10 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 <p style="margin: 10px 0 0; text-align: center; color: #b0a89d">Só nesta página, uma única vez</p>
 <p style="margin: 0; text-align: center; font: 900 clamp(64px, 11vw, 96px)/1 'Inter Tight', sans-serif; color: #ffb08f">R$297</p>
 <p style="margin: 4px 0 18px; text-align: center; color: #b0a89d; font-size: 15px">ou 12x no cartão</p>
-<a class="btn" href="upsell-3-implementacao-vip.html">Sim, quero criar meu infoproduto</a>
-<a class="no" href="downsell-2-kit-pagina-funil.html">Não, prefiro continuar só comprando</a>
+<cakto-upsell-buttons>
+<cakto-upsell-accept bg-color="#d4603a" text-color="#ffffff" upsell-accept-url="https://cofredeskills.github.io/funil/upsell-3-implementacao-vip.html" offer-id="nkqsvau" offer-type="upsell" upsell-reject-url="https://cofredeskills.github.io/funil/downsell-2-kit-pagina-funil.html">Sim, quero criar meu infoproduto</cakto-upsell-accept>
+<cakto-upsell-reject upsell-reject-url="https://cofredeskills.github.io/funil/downsell-2-kit-pagina-funil.html">Não, prefiro continuar só comprando</cakto-upsell-reject>
+</cakto-upsell-buttons>
 </section>
 
 <section style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center">
@@ -111,5 +121,6 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 <p style="margin: 0; text-align: center; color: #8d857b; font-size: 13px">O Método Cofre ensina a criar e publicar um produto digital. Não há promessa de vendas ou de faturamento: o resultado depende do seu produto e da sua divulgação. Produto independente, sem afiliação com a Anthropic.</p>
 </main>
 </div>
+<script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
 </body>
 </html>

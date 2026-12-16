@@ -14,6 +14,12 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 .no{display:block;text-align:center;color:#b0a89d;font-size:15px;text-decoration:underline;padding:12px}
 .no:hover{color:#f6f1ea}
 .mono{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+cakto-upsell-buttons{display:block;width:100%}
+cakto-upsell-accept,cakto-upsell-reject{display:block;width:100%}
+cakto-upsell-accept::part(button){display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:68px;padding:14px 24px;border:0;border-radius:14px;background:#d4603a;color:#fff;font:800 19px/1.2 'Inter Tight',sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 40px -12px rgba(232,121,79,.6)}
+cakto-upsell-accept::part(button):hover{background:#e06d45}
+cakto-upsell-reject::part(button){display:block;width:100%;background:none;border:0;color:#b0a89d;font:500 15px Inter,sans-serif;text-decoration:underline;padding:12px;cursor:pointer}
+cakto-upsell-reject::part(button):hover{color:#f6f1ea}
 </style>
 </head>
 <body>
@@ -44,12 +50,15 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 <p style="margin: 0; color: #b0a89d">De <s>R$297</s> por</p>
 <p style="margin: 0; font: 900 clamp(64px, 11vw, 96px)/1 'Inter Tight', sans-serif; color: #ffb08f">R$97</p>
 <p style="margin: 4px 0 18px; color: #b0a89d; font-size: 15px">ou 12x no cartão · 1 clique · garantia de 30 dias</p>
-<a class="btn" href="upsell-2-maquina-de-infoproduto.html">Sim, quero as 5 rotinas por R$97</a>
-<a class="no" href="upsell-2-maquina-de-infoproduto.html">Não, obrigado</a>
+<cakto-upsell-buttons>
+<cakto-upsell-accept bg-color="#d4603a" text-color="#ffffff" upsell-accept-url="https://cofredeskills.github.io/funil/upsell-2-maquina-de-infoproduto.html" offer-id="i6zomss" offer-type="downsell" upsell-reject-url="https://cofredeskills.github.io/funil/upsell-2-maquina-de-infoproduto.html">Sim, quero as 5 rotinas por R$97</cakto-upsell-accept>
+<cakto-upsell-reject upsell-reject-url="https://cofredeskills.github.io/funil/upsell-2-maquina-de-infoproduto.html">Não, obrigado</cakto-upsell-reject>
+</cakto-upsell-buttons>
 </section>
 
 <p style="margin: 0; text-align: center; color: #8d857b; font-size: 13px">As rotinas usam tarefas agendadas do Claude, disponíveis nos planos [CONFIRMAR PLANOS]. Produto independente, sem afiliação com a Anthropic.</p>
 </main>
 </div>
+<script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
 </body>
 </html>

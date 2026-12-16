@@ -21,6 +21,12 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 .mh{transform-origin:120px 120px;animation:spin 6s linear infinite}
 .hh{transform-origin:120px 120px;animation:spin 72s linear infinite}
 .mono{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+cakto-upsell-buttons{display:block;width:100%}
+cakto-upsell-accept,cakto-upsell-reject{display:block;width:100%}
+cakto-upsell-accept::part(button){display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:68px;padding:14px 24px;border:0;border-radius:14px;background:#d4603a;color:#fff;font:800 19px/1.2 'Inter Tight',sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 40px -12px rgba(232,121,79,.6)}
+cakto-upsell-accept::part(button):hover{background:#e06d45}
+cakto-upsell-reject::part(button){display:block;width:100%;background:none;border:0;color:#b0a89d;font:500 15px Inter,sans-serif;text-decoration:underline;padding:12px;cursor:pointer}
+cakto-upsell-reject::part(button):hover{color:#f6f1ea}
 </style>
 </head>
 <body>
@@ -53,7 +59,9 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 <div class="toast" style="animation-delay: 6s"><i style="flex: none; width: 9px; height: 9px; border-radius: 50%; background: #7fdc9a"></i><span><b class="mono" style="color: #ffb08f; font-size: 10px">Qua 09:00</b><br>3 posts rascunhados no seu Notion</span></div>
 </div>
 </div>
-<a class="btn" href="upsell-2-maquina-de-infoproduto.html">Sim, quero meu Claude trabalhando sozinho</a>
+<cakto-upsell-buttons>
+<cakto-upsell-accept bg-color="#d4603a" text-color="#ffffff" upsell-accept-url="https://cofredeskills.github.io/funil/upsell-2-maquina-de-infoproduto.html" offer-id="9gndgcn" offer-type="upsell" upsell-reject-url="https://cofredeskills.github.io/funil/downsell-1-operador-essencial.html">Sim, quero meu Claude trabalhando sozinho</cakto-upsell-accept>
+</cakto-upsell-buttons>
 <p style="margin: -8px 0 0; color: #b0a89d; font-size: 15px">De <s>R$591</s> por <b style="color: #f6f1ea">R$197</b> · ou 12x no cartão · 1 clique, sem digitar o cartão de novo</p>
 </section>
 
@@ -109,8 +117,10 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 <p style="margin: 10px 0 0; text-align: center; color: #b0a89d">Só nesta página, uma única vez</p>
 <p style="margin: 0; text-align: center; font: 900 clamp(64px, 11vw, 96px)/1 'Inter Tight', sans-serif; color: #ffb08f">R$197</p>
 <p style="margin: 4px 0 18px; text-align: center; color: #b0a89d; font-size: 15px">ou 12x no cartão</p>
-<a class="btn" href="upsell-2-maquina-de-infoproduto.html">Sim, quero meu Claude trabalhando sozinho</a>
-<a class="no" href="downsell-1-operador-essencial.html">Não, prefiro continuar fazendo tudo na mão</a>
+<cakto-upsell-buttons>
+<cakto-upsell-accept bg-color="#d4603a" text-color="#ffffff" upsell-accept-url="https://cofredeskills.github.io/funil/upsell-2-maquina-de-infoproduto.html" offer-id="9gndgcn" offer-type="upsell" upsell-reject-url="https://cofredeskills.github.io/funil/downsell-1-operador-essencial.html">Sim, quero meu Claude trabalhando sozinho</cakto-upsell-accept>
+<cakto-upsell-reject upsell-reject-url="https://cofredeskills.github.io/funil/downsell-1-operador-essencial.html">Não, prefiro continuar fazendo tudo na mão</cakto-upsell-reject>
+</cakto-upsell-buttons>
 </section>
 
 <section style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center; text-align: left">
@@ -124,5 +134,6 @@ a{color:#ffb08f}a:hover{color:#f6f1ea}
 <p style="margin: 0; text-align: center; color: #8d857b; font-size: 13px">As rotinas usam tarefas agendadas do Claude, disponíveis nos planos [CONFIRMAR PLANOS]. Produto independente, sem afiliação com a Anthropic. Claude é marca da Anthropic.</p>
 </main>
 </div>
+<script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
 </body>
 </html>
