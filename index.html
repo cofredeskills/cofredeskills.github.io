@@ -670,8 +670,8 @@ input[type=range]{width:100%;accent-color:#e8794f;height:44px}
 </style>
 <section class="off" id="oferta" data-tone="terra"><div class="w">
 <span class="pill m eb rv"><i></i>A oferta</span>
-<h2 class="rv">O cofre inteiro no seu Claude <em>por menos que uma pizza</em></h2>
-<p class="sub rv">Tudo o que você viu nesta página, num pagamento só.</p>
+<h2 class="rv">O cofre inteiro <em>por R$67</em></h2>
+<p class="sub rv">Tudo o que você viu nesta página, num pagamento só. Menos que uma pizza, e é seu pra sempre.</p>
 <div class="oc rv">
 <div class="oh" aria-hidden="true">
 <svg viewBox="0 0 320 190" class="ovs">
@@ -683,17 +683,13 @@ input[type=range]{width:100%;accent-color:#e8794f;height:44px}
 <rect x="96" y="42" width="108" height="114" rx="10" fill="url(#og)" opacity=".55" class="ogl"/>
 <g class="odr"><rect x="96" y="42" width="108" height="114" rx="10" fill="#3a332d" stroke="#5a4d42" stroke-width="2"/><circle cx="150" cy="99" r="26" fill="none" stroke="#e8794f" stroke-width="5"/><path d="M150 77v44M128 99h44" stroke="#e8794f" stroke-width="5" stroke-linecap="round"/></g>
 </svg>
-<span class="ochip c1">453 skills</span><span class="ochip c2">Em português</span><span class="ochip c3">Vídeo</span><span class="ochip c4">MCPs</span><span class="ochip c5">100 pedidos</span>
 </div>
-<p class="ohl">Abra o cofre e leve <em>tudo isso</em></p>
+<p class="ohl">O que você <em>recebe</em></p>
 <div id="items"></div>
-<div class="tt"><span>Valor de referência</span><s>R$1.520</s></div>
-<div class="pr"><small>Hoje, pagamento único</small><strong>R$67</strong><small>à vista ou 12x no cartão</small></div>
+<div class="pr"><small>Pagamento único</small><strong>R$67</strong><small>no Pix ou em até 12x no cartão</small></div>
 <!-- COLE O LINK DO CHECKOUT NA CONSTANTE CHECKOUT, NO INÍCIO DO SCRIPT -->
 <a class="btn" id="buy" href="#oferta">Quero abrir o cofre agora →</a>
-<p class="wn">Paga uma vez. É seu pra sempre, sem mensalidade.</p>
-<p class="pd">Em um ano de uso, sai por <b>R$0,18 por dia</b>.</p>
-<div class="trust m"><span>Pix</span><span>Cartão em 12x</span><span>Acesso imediato</span><span>Compra segura</span></div>
+<div class="trust m"><span>Acesso imediato</span><span>Sem mensalidade</span><span>Compra segura</span></div>
 </div>
 <div class="seal rv">
 <svg width="140" height="140" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#e8794f"/><text font-size="10.5" font-weight="700" fill="#fff" font-family="JetBrains Mono,monospace" letter-spacing="2"><textPath href="#cc">GARANTIA DE 30 DIAS · RISCO ZERO · </textPath></text><circle cx="60" cy="60" r="30" fill="#1c1916"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="Inter Tight,sans-serif">30</text></svg>
@@ -848,6 +844,23 @@ section[data-tone]{padding-top:20px!important}#teste{padding-top:104px!important
 .cl .btn,.cta .btn{white-space:nowrap}
 @media(max-width:640px){.cl{gap:16px}.cl .btn,.cta .btn,.end .btn{width:100%;max-width:420px;font-size:14px;padding:0 14px;letter-spacing:0}body.stk{padding-bottom:84px}}
 </style>
+<style id="tipografia">
+/* Sistema de tipografia: uma escala, um alinhamento */
+:root{--fs-h2:clamp(32px,4.4vw,56px);--fs-lead:clamp(17px,1.5vw,20px);--fs-close:clamp(20px,2.2vw,26px)}
+section .w>.pill.eb,section .w>.pill.m.eb{margin:0 auto 18px!important}
+section .w>h2,section.end h2{font-size:var(--fs-h2)!important;line-height:1.02!important;letter-spacing:-.025em!important;text-align:center!important;max-width:20ch;margin-left:auto!important;margin-right:auto!important;text-wrap:balance}
+section .w>.sub{font-size:var(--fs-lead)!important;line-height:1.55!important;text-align:center!important;max-width:640px;margin:16px auto 0!important;text-wrap:pretty}
+.cl{text-align:center!important;font-size:var(--fs-close)!important;line-height:1.3!important;max-width:30ch;margin-left:auto!important;margin-right:auto!important;text-wrap:balance}
+section .w>.cta,section .w>div>.btn:only-child{text-align:center}
+/* Oferta enxuta */
+.oc .ohl{text-align:center;font:900 clamp(22px,2.4vw,28px)/1.15 'Inter Tight',Inter,sans-serif;text-transform:uppercase;margin:6px 0 18px}
+#items .row{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:16px;line-height:1.45}
+#items .row b{color:var(--ink)}#items .rd{font-style:normal;color:var(--mute)}
+#items .row>span{display:grid!important;grid-template-columns:22px 1fr;gap:12px;align-items:start}#items .ck{margin-top:2px}#items .itx{display:flex;flex-direction:column;gap:2px}#items .rd{font-weight:400;font-size:.94em}
+.oc .pr{text-align:center;margin-top:22px}
+.oc .trust{justify-content:center}
+@media(max-width:600px){#items .row{font-size:15px}}
+</style>
 <script>
 {
 const CHECKOUT='https://pay.cakto.com.br/wsgbacq_1481351'; // cole aqui o link do checkout (Hotmart, Kiwify, etc.)
@@ -897,8 +910,8 @@ $('ho').textContent=h+' h';$('vo').textContent=brl(v);$('co').textContent=C.valu
 $('rp').textContent=d<=1?'O Cofre se paga no primeiro dia de uso.':'O Cofre se paga em '+d+' dias de uso.'}
 [H,V,C].forEach(x=>x.addEventListener('input',calc));calc();
 
-const items=[['O Operador, o agente que comanda tudo','Incluso',1],['Skills exclusivas em português, feitas só para o Cofre','R$197',1],['Marketing e vendas: 127 skills','R$297',1],['Vídeo, imagem e áudio: 56 skills','R$197',1],['Design e documentos: 55 skills','R$197'],['Produtividade e pensamento: 85 skills','R$147'],['Programação e nuvem: 65 skills','R$147'],['Ferramentas e automação: 53 skills','R$97'],['Guia de MCPs + 12 combos prontos de skill + MCP','R$147',1],['Bônus: 100 pedidos prontos','R$47'],['Bônus: skills novas pra sempre','R$47']];
-$('items').innerHTML=items.map(i=>`<div class="row${i[2]?' b':''}" style="animation-delay:${.15+items.indexOf(i)*.07}s"><span><i class="ck">✓</i>${i[0]}</span>${i[1]==='Incluso'?'<span class="ok">Incluso</span>':'<s>'+i[1]+'</s>'}</div>`).join('');
+const items=[['453 skills em 7 áreas','marketing, vídeo, design, documentos, produtividade, automação e programação, todas explicadas em português'],['O Operador','o agente que escolhe a skill certa pra cada pedido'],['Skills exclusivas em português','feitas só para o Cofre'],['Guia de MCPs','12 combos prontos de skill + MCP'],['Bônus: 100 pedidos prontos','é só copiar e colar'],['Bônus: skills novas','entram sem custo, pra sempre']];
+$('items').innerHTML=items.map((i,n)=>`<div class="row b" style="animation-delay:${.15+n*.07}s"><span><i class="ck">✓</i><span class="itx"><b>${i[0]}</b><em class="rd">${i[1]}</em></span></span></div>`).join('');
 
 const faq=[['As skills economizam meu limite de mensagens?','Elas cortam as idas e vindas: o Claude acerta mais de primeira, então você gasta menos mensagens corrigindo. Além disso, o Claude só carrega uma skill inteira quando precisa dela. O tamanho do limite em si continua sendo o do seu plano.'],['Serve pra minha profissão?','Se o seu trabalho tem email, planilha, apresentação, vídeo, anúncio ou reunião, serve.'],['Preciso entender de tecnologia?','Não. Se você sabe mandar mensagem no Claude, sabe usar o Cofre: copia a skill, cola na conversa e pronto. A área do aluno tem o passo a passo em vídeo.'],['Preciso do Claude pago?','As skills funcionam nos planos do Claude que têm o recurso de Skills. A central de ajuda da Anthropic cita Free, Pro, Max, Team e Enterprise. Você só precisa ligar a opção de execução de código e criação de arquivos nas configurações, e o vídeo de instalação mostra onde fica.'],['As skills estão em português?','Todas as 453 vêm explicadas em português na área do aluno, então você sabe para que cada uma serve antes de instalar. As exclusivas do Cofre são escritas em português. As 441 da biblioteca mantêm as instruções no original, como os autores publicaram, e o Claude responde em português normalmente quando você pede em português.'],['Dá pra achar essas skills de graça?','As da biblioteca estão abertas, espalhadas pelo skills.sh e pelo GitHub, e a maioria foi feita pra programador. O Cofre é o garimpo pronto: 453 skills organizadas por área e explicadas em português, incluindo as exclusivas que só existem aqui.'],['O Cofre edita vídeo de verdade?','Sim. O estúdio corta, legenda, anima e exporta MP4 com o HyperFrames, motor de vídeo aberto da HeyGen. Ele precisa do Claude com acesso a um computador, como o Claude Code ou o app com uma pasta conectada.'],['Como eu recebo?','Na hora. O link da sua área do aluno chega no email da compra, com as 471 skills e o passo a passo de instalação. Não achou? Olhe no spam e em Promoções.'],['O que é MCP?','É um conector que dá ao Claude acesso às suas ferramentas, como navegador, GitHub, Notion, Figma, agenda e email. A skill ensina o Claude a fazer o trabalho; o MCP deixa ele fazer direto nos seus apps. O Guia de MCPs mostra como conectar com segurança e traz 12 combos prontos.'],['É mensalidade?','Não. Você paga uma vez e as skills novas entram sem custo.'],['E se eu não gostar?','Você tem 30 dias. Manda um email e recebe todo o dinheiro de volta, sem perguntas.'],['É da Anthropic?','Não. O Cofre de Skills é um produto independente, sem afiliação com a Anthropic.']];
 $('faq').innerHTML=faq.map((f,i)=>`<details><summary><span class="m">${String(i+1).padStart(2,'0')}</span>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
